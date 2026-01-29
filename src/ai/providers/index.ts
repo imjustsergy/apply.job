@@ -5,3 +5,4 @@
  */
 
 export { AnthropicProvider } from './AnthropicProvider';
+export { MistralProvider } from './MistralProvider';
