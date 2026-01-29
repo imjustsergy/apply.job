@@ -345,7 +345,7 @@ Desarrollar MVP completo (v0.1.0) siguiendo Gitflow con desarrollo paralelo por 
 
 | Fase | Duración | Inicio | Fin | Status |
 |------|----------|--------|-----|--------|
-| 1. Setup & Infrastructure | 2-3h | Day 1 | Day 1 | 🟡 Pending |
+| 1. Setup & Infrastructure | 2-3h | Day 1 | Day 1 | ✅ Complete |
 | 2. Database Schema | 1-2h | Day 1 | Day 1 | 🟡 Pending |
 | 3. UI Components | 2-3h | Day 1 | Day 2 | 🟡 Pending |
 | 4. Onboarding Flow | 3-4h | Day 2 | Day 2 | 🟡 Pending |
