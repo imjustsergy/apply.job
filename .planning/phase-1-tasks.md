@@ -17,12 +17,12 @@
 - [x] Commit: `feat: initialize astro project with bun`
 
 ### 2. Configurar Tailwind CSS
-- [ ] Instalar `tailwindcss` + `@astrojs/tailwind`
-- [ ] Crear `tailwind.config.js`
-- [ ] Añadir integración en `astro.config.mjs`
-- [ ] Crear `src/styles/global.css` con @tailwind directives
-- [ ] Configurar output: 'server' en astro.config.mjs
-- [ ] Commit: `feat: setup tailwind css configuration`
+- [x] Instalar `tailwindcss` + `@astrojs/tailwind`
+- [x] Crear `tailwind.config.js`
+- [x] Añadir integración en `astro.config.mjs`
+- [x] Crear `src/styles/global.css` con @tailwind directives
+- [x] Configurar output: 'server' en astro.config.mjs
+- [x] Commit: `feat: setup tailwind css configuration`
 
 ### 3. Setup Drizzle ORM + SQLite
 - [ ] Instalar `drizzle-orm`, `better-sqlite3`, `drizzle-kit`
