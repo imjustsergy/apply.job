@@ -1,49 +1,172 @@
 ---
-// Welcome to apply.job
+import MainLayout from '../layouts/MainLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>apply.job - AI-Powered Job Application Assistant</title>
-  </head>
-  <body>
-    <main>
-      <h1>Welcome to <span class="text-gradient">apply.job</span></h1>
-      <p>
-        AI-powered job application assistant. Generate tailored portfolios and CVs for each job offer.
-      </p>
-    </main>
-  </body>
-</html>
+<MainLayout>
+	<!-- Hero Section -->
+	<section class="bg-gradient-to-br from-primary-50 to-white py-20">
+		<div class="container mx-auto px-4">
+			<div class="max-w-4xl mx-auto text-center">
+				<h1 class="text-5xl md:text-6xl font-bold text-neutral-900 mb-6">
+					AI-Powered Job Applications
+				</h1>
+				<p class="text-xl text-neutral-600 mb-8 max-w-2xl mx-auto">
+					Generate tailored portfolios and CVs for every job application. 
+					Stop sending the same generic resume. Let AI match your skills to what recruiters want.
+				</p>
+				<div class="flex flex-col sm:flex-row gap-4 justify-center">
+					<Button size="lg" href="/onboarding">
+						Get Started for Free
+					</Button>
+					<Button size="lg" variant="outline" href="/ui-demo">
+						View Components
+					</Button>
+				</div>
+			</div>
+		</div>
+	</section>
 
-<style>
-  main {
-    margin: auto;
-    padding: 1rem;
-    width: 800px;
-    max-width: calc(100% - 2rem);
-    color: white;
-    font-size: 20px;
-    line-height: 1.6;
-  }
-  h1 {
-    font-size: 4rem;
-    font-weight: 700;
-    line-height: 1;
-    text-align: center;
-    margin-bottom: 1em;
-  }
-  .text-gradient {
-    background-image: linear-gradient(45deg, #4f46e5 30%, #06b6d4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-size: 400%;
-    background-position: 0%;
-  }
-  body {
-    background: #13151a;
-  }
+	<!-- Features Section -->
+	<section class="py-20">
+		<div class="container mx-auto px-4">
+			<div class="text-center mb-12">
+				<h2 class="text-3xl font-bold text-neutral-900 mb-4">How It Works</h2>
+				<p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+					Three simple steps to create perfectly tailored job applications
+				</p>
+			</div>
+
+			<div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+				<Card padding="lg" hover>
+					<div class="text-center">
+						<div class="w-16 h-16 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+							1
+						</div>
+						<h3 class="text-xl font-semibold text-neutral-900 mb-3">
+							Build Your Profile
+						</h3>
+						<p class="text-neutral-600">
+							Complete your professional profile once with your skills, experience, and projects.
+						</p>
+					</div>
+				</Card>
+
+				<Card padding="lg" hover>
+					<div class="text-center">
+						<div class="w-16 h-16 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+							2
+						</div>
+						<h3 class="text-xl font-semibold text-neutral-900 mb-3">
+							Paste Job Offer
+						</h3>
+						<p class="text-neutral-600">
+							Copy any job description. Our AI analyzes requirements and matches with your profile.
+						</p>
+					</div>
+				</Card>
+
+				<Card padding="lg" hover>
+					<div class="text-center">
+						<div class="w-16 h-16 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+							3
+						</div>
+						<h3 class="text-xl font-semibold text-neutral-900 mb-3">
+							Get Tailored Assets
+						</h3>
+						<p class="text-neutral-600">
+							Instantly generate a custom portfolio page and downloadable CV optimized for that role.
+						</p>
+					</div>
+				</Card>
+			</div>
+		</div>
+	</section>
+
+	<!-- Benefits Section -->
+	<section class="py-20 bg-neutral-100">
+		<div class="container mx-auto px-4">
+			<div class="max-w-5xl mx-auto">
+				<div class="text-center mb-12">
+					<h2 class="text-3xl font-bold text-neutral-900 mb-4">Why apply.job?</h2>
+				</div>
+
+				<div class="grid md:grid-cols-2 gap-6">
+					<Card>
+						<div class="flex items-start space-x-4">
+							<div class="flex-shrink-0">
+								<svg class="w-8 h-8 text-success-500" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+								</svg>
+							</div>
+							<div>
+								<h3 class="font-semibold text-neutral-900 mb-2">Save Hours Per Application</h3>
+								<p class="text-neutral-600 text-sm">No more manually tailoring each resume. Generate perfect applications in seconds.</p>
+							</div>
+						</div>
+					</Card>
+
+					<Card>
+						<div class="flex items-start space-x-4">
+							<div class="flex-shrink-0">
+								<svg class="w-8 h-8 text-success-500" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+								</svg>
+							</div>
+							<div>
+								<h3 class="font-semibold text-neutral-900 mb-2">Higher Match Scores</h3>
+								<p class="text-neutral-600 text-sm">AI-powered analysis ensures your application highlights exactly what recruiters are looking for.</p>
+							</div>
+						</div>
+					</Card>
+
+					<Card>
+						<div class="flex items-start space-x-4">
+							<div class="flex-shrink-0">
+								<svg class="w-8 h-8 text-success-500" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+								</svg>
+							</div>
+							<div>
+								<h3 class="font-semibold text-neutral-900 mb-2">Track Everything</h3>
+								<p class="text-neutral-600 text-sm">Dashboard to manage all applications, track status, and see which generated assets were most effective.</p>
+							</div>
+						</div>
+					</Card>
+
+					<Card>
+						<div class="flex items-start space-x-4">
+							<div class="flex-shrink-0">
+								<svg class="w-8 h-8 text-success-500" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+								</svg>
+							</div>
+							<div>
+								<h3 class="font-semibold text-neutral-900 mb-2">Shareable Links</h3>
+								<p class="text-neutral-600 text-sm">Each application gets a unique short URL. Perfect for adding to job applications or LinkedIn.</p>
+							</div>
+						</div>
+					</Card>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA Section -->
+	<section class="py-20">
+		<div class="container mx-auto px-4">
+			<div class="max-w-3xl mx-auto text-center">
+				<h2 class="text-3xl font-bold text-neutral-900 mb-4">
+					Ready to Land Your Dream Job?
+				</h2>
+				<p class="text-lg text-neutral-600 mb-8">
+					Join hundreds of job seekers who are getting more interviews with AI-powered applications.
+				</p>
+				<Button size="lg" href="/onboarding">
+					Start Building Your Profile
+				</Button>
+			</div>
+		</div>
+	</section>
+</MainLayout>
