@@ -1,0 +1,66 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import Card from '../components/ui/Card.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<DashboardLayout title="Dashboard - My Applications" activeTab="jobs">
+	<div class="space-y-6">
+		<!-- Header -->
+		<div class="flex items-center justify-between">
+			<div>
+				<h1 class="text-3xl font-bold text-neutral-900">My Applications</h1>
+				<p class="text-neutral-600 mt-1">Track and manage your job applications</p>
+			</div>
+			<Button href="/new-application">
+				+ New Application
+			</Button>
+		</div>
+
+		<!-- Stats Cards -->
+		<div class="grid md:grid-cols-4 gap-4">
+			<Card padding="md">
+				<div class="text-center">
+					<div class="text-3xl font-bold text-neutral-900">0</div>
+					<div class="text-sm text-neutral-600 mt-1">Total Applications</div>
+				</div>
+			</Card>
+			<Card padding="md">
+				<div class="text-center">
+					<div class="text-3xl font-bold text-primary-600">0</div>
+					<div class="text-sm text-neutral-600 mt-1">In Progress</div>
+				</div>
+			</Card>
+			<Card padding="md">
+				<div class="text-center">
+					<div class="text-3xl font-bold text-success-600">0</div>
+					<div class="text-sm text-neutral-600 mt-1">Interviews</div>
+				</div>
+			</Card>
+			<Card padding="md">
+				<div class="text-center">
+					<div class="text-3xl font-bold text-warning-600">0</div>
+					<div class="text-sm text-neutral-600 mt-1">Pending Response</div>
+				</div>
+			</Card>
+		</div>
+
+		<!-- Empty State -->
+		<Card padding="lg">
+			<div class="text-center py-12">
+				<svg class="mx-auto h-16 w-16 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+				</svg>
+				<h3 class="mt-4 text-lg font-semibold text-neutral-900">No applications yet</h3>
+				<p class="mt-2 text-neutral-600 max-w-md mx-auto">
+					Start by creating your first job application. Paste a job description and let AI generate your tailored portfolio and CV.
+				</p>
+				<div class="mt-6">
+					<Button href="/new-application" size="lg">
+						Create First Application
+					</Button>
+				</div>
+			</div>
+		</Card>
+	</div>
+</DashboardLayout>
