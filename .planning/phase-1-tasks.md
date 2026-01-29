@@ -33,18 +33,18 @@
 - [x] Commit: `feat: add drizzle orm with sqlite`
 
 ### 4. Configurar Biome
-- [ ] Instalar `@biomejs/biome`
-- [ ] Crear `biome.json` con configuración
-- [ ] Añadir scripts `lint` y `format` en package.json
-- [ ] Ejecutar `bun run format` para formatear código existente
-- [ ] Commit: `feat: configure biome linter and formatter`
+- [x] Instalar `@biomejs/biome`
+- [x] Crear `biome.json` con configuración
+- [x] Añadir scripts `lint` y `format` en package.json
+- [x] Ejecutar `bun run format` para formatear código existente
+- [x] Commit: `feat: configure biome linter and formatter`
 
 ### 5. TypeScript Strict Mode
-- [ ] Actualizar `tsconfig.json` con strict: true
-- [ ] Añadir `noUncheckedIndexedAccess: true`
-- [ ] Añadir alias `@/*` → `./src/*`
-- [ ] Verificar que no hay errores TypeScript
-- [ ] Commit: `chore: setup typescript strict mode`
+- [x] Actualizar `tsconfig.json` con strict: true
+- [x] Añadir `noUncheckedIndexedAccess: true`
+- [x] Añadir alias `@/*` → `./src/*`
+- [x] Verificar que no hay errores TypeScript
+- [x] Commit: `chore: setup typescript strict mode`
 
 ### 6. Gitignore + Env
 - [ ] Crear `.gitignore` completo
