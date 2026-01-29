@@ -1,0 +1,65 @@
+---
+import Button from '../ui/Button.astro';
+
+interface Props {
+	fullName: string;
+	email: string;
+	phone?: string;
+	shortcode: string;
+}
+
+const { fullName, email, phone, shortcode } = Astro.props;
+---
+
+<section class="py-20 bg-gradient-to-br from-primary-600 to-primary-700">
+	<div class="container mx-auto px-4">
+		<div class="max-w-3xl mx-auto text-center text-white">
+			<h2 class="text-4xl font-bold mb-4">
+				Let's Work Together
+			</h2>
+			<p class="text-xl mb-8 text-primary-100">
+				I'm excited about this opportunity and would love to discuss how I can contribute to your team.
+			</p>
+
+			<div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+				<a
+					href={`/api/cv/${shortcode}.pdf`}
+					download
+					class="inline-flex items-center justify-center px-6 py-3 bg-white text-primary-600 font-medium rounded-lg hover:bg-primary-50 transition-colors"
+				>
+					<svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+					</svg>
+					Download CV
+				</a>
+
+				<a
+					href={`mailto:${email}`}
+					class="inline-flex items-center justify-center px-6 py-3 bg-primary-800 text-white font-medium rounded-lg hover:bg-primary-900 transition-colors border-2 border-white"
+				>
+					<svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+					</svg>
+					Send Email
+				</a>
+			</div>
+
+			<div class="text-primary-100">
+				<p class="text-lg mb-2">📧 {email}</p>
+				{phone && <p class="text-lg">📱 {phone}</p>}
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-neutral-900 text-neutral-400 py-8">
+	<div class="container mx-auto px-4 text-center">
+		<p class="text-sm">
+			This portfolio was generated specifically for this application using <span class="text-white font-medium">apply.job</span>
+		</p>
+		<p class="text-xs mt-2">
+			© {new Date().getFullYear()} {fullName}. All rights reserved.
+		</p>
+	</div>
+</footer>

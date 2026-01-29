@@ -1,0 +1,98 @@
+---
+import '../../../styles/tokens.css';
+import { getShortlinkByCode, incrementShortlinkViews } from '../../db/helpers';
+import HeroSection from '../../components/portfolio/HeroSection.astro';
+import WhyImAFit from '../../components/portfolio/WhyImAFit.astro';
+import ExperienceTimeline from '../../components/portfolio/ExperienceTimeline.astro';
+import ProjectsShowcase from '../../components/portfolio/ProjectsShowcase.astro';
+import CTASection from '../../components/portfolio/CTASection.astro';
+
+const { shortcode } = Astro.params;
+
+if (!shortcode) {
+	return Astro.redirect('/404');
+}
+
+// Get shortlink and related data
+const shortlink = await getShortlinkByCode(shortcode);
+
+if (!shortlink || !shortlink.job || !shortlink.job.user) {
+	return Astro.redirect('/404');
+}
+
+// Increment views (fire and forget)
+incrementShortlinkViews(shortcode).catch(console.error);
+
+const { job, user } = shortlink.job;
+const analysis = job.analysis as any;
+
+// SEO meta tags
+const pageTitle = `${user.fullName} - ${job.title} at ${job.company}`;
+const pageDescription = `${user.headline} applying for ${job.title} at ${job.company}. ${user.bio}`;
+const pageUrl = `${import.meta.env.PUBLIC_APP_URL || 'http://localhost:4321'}/apply/${shortcode}`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{pageTitle}</title>
+		<meta name="description" content={pageDescription} />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={pageUrl} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={pageDescription} />
+		
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={pageUrl} />
+		<meta property="twitter:title" content={pageTitle} />
+		<meta property="twitter:description" content={pageDescription} />
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	</head>
+	<body class="min-h-screen bg-neutral-50">
+		<!-- Hero Section -->
+		<HeroSection
+			fullName={user.fullName}
+			headline={user.headline || 'Professional'}
+			bio={user.bio || ''}
+			jobTitle={job.title}
+			company={job.company}
+			matchScore={job.matchScore || undefined}
+			socialLinks={user.socialLinks as any}
+		/>
+
+		<!-- Why I'm a Fit -->
+		{analysis && (
+			<WhyImAFit
+				jobTitle={job.title}
+				userSkills={user.skills || []}
+				requiredSkills={analysis.requirements?.required || []}
+				preferredSkills={analysis.requirements?.preferred || []}
+			/>
+		)}
+
+		<!-- Experience Timeline -->
+		{user.experience && user.experience.length > 0 && (
+			<ExperienceTimeline experience={user.experience as any} />
+		)}
+
+		<!-- Projects Showcase -->
+		{user.projects && user.projects.length > 0 && (
+			<ProjectsShowcase projects={user.projects as any} />
+		)}
+
+		<!-- CTA Section -->
+		<CTASection
+			fullName={user.fullName}
+			email={user.email}
+			phone={user.phone || undefined}
+			shortcode={shortcode}
+		/>
+	</body>
+</html>

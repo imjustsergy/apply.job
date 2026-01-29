@@ -1,0 +1,88 @@
+---
+import Card from '../ui/Card.astro';
+
+interface Props {
+	jobTitle: string;
+	userSkills: string[];
+	requiredSkills: string[];
+	preferredSkills: string[];
+}
+
+const { jobTitle, userSkills, requiredSkills, preferredSkills } = Astro.props;
+
+// Calculate matched skills
+const userSkillsLower = userSkills.map(s => s.toLowerCase());
+
+const matchedRequired = requiredSkills.filter(req =>
+	userSkillsLower.some(skill => 
+		skill.includes(req.toLowerCase()) || req.toLowerCase().includes(skill)
+	)
+);
+
+const matchedPreferred = preferredSkills.filter(pref =>
+	userSkillsLower.some(skill => 
+		skill.includes(pref.toLowerCase()) || pref.toLowerCase().includes(skill)
+	)
+);
+---
+
+<section class="py-16 bg-neutral-50">
+	<div class="container mx-auto px-4">
+		<div class="max-w-4xl mx-auto">
+			<h2 class="text-3xl font-bold text-neutral-900 mb-8 text-center">
+				Why I'm a Great Fit for {jobTitle}
+			</h2>
+
+			<Card padding="lg">
+				<div class="space-y-6">
+					{matchedRequired.length > 0 && (
+						<div>
+							<h3 class="text-lg font-semibold text-neutral-900 mb-3 flex items-center">
+								<svg class="w-6 h-6 text-success-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+								</svg>
+								✓ All Required Skills Covered
+							</h3>
+							<div class="flex flex-wrap gap-2">
+								{matchedRequired.map(skill => (
+									<span class="px-3 py-1 bg-success-100 text-success-700 rounded-full text-sm font-medium">
+										{skill}
+									</span>
+								))}
+							</div>
+						</div>
+					)}
+
+					{matchedPreferred.length > 0 && (
+						<div>
+							<h3 class="text-lg font-semibold text-neutral-900 mb-3 flex items-center">
+								<svg class="w-6 h-6 text-primary-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+								</svg>
+								+ Preferred Skills Match
+							</h3>
+							<div class="flex flex-wrap gap-2">
+								{matchedPreferred.map(skill => (
+									<span class="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-medium">
+										{skill}
+									</span>
+								))}
+							</div>
+						</div>
+					)}
+
+					<div class="pt-4 border-t border-neutral-200">
+						<h3 class="text-lg font-semibold text-neutral-900 mb-3">My Complete Skillset</h3>
+						<div class="flex flex-wrap gap-2">
+							{userSkills.map(skill => (
+								<span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-sm">
+									{skill}
+								</span>
+							))}
+						</div>
+					</div>
+				</div>
+			</Card>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,59 @@
+---
+interface Experience {
+	title: string;
+	company: string;
+	startDate: string;
+	endDate: string | null;
+	description: string;
+	current: boolean;
+}
+
+interface Props {
+	experience: Experience[];
+}
+
+const { experience } = Astro.props;
+
+function formatDate(dateStr: string): string {
+	const [year, month] = dateStr.split('-');
+	const date = new Date(Number.parseInt(year), Number.parseInt(month) - 1);
+	return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+}
+---
+
+<section class="py-16">
+	<div class="container mx-auto px-4">
+		<div class="max-w-4xl mx-auto">
+			<h2 class="text-3xl font-bold text-neutral-900 mb-12 text-center">
+				Professional Experience
+			</h2>
+
+			<div class="space-y-8">
+				{experience.map((exp, index) => (
+					<div class="relative pl-8 pb-8 border-l-2 border-primary-200 last:border-l-0 last:pb-0">
+						<!-- Timeline dot -->
+						<div class="absolute -left-2 top-0 w-4 h-4 bg-primary-600 rounded-full border-4 border-white" />
+
+						<div class="bg-white rounded-xl border border-neutral-200 shadow-sm p-6 hover:shadow-md transition-shadow">
+							<div class="flex items-start justify-between mb-2">
+								<div>
+									<h3 class="text-xl font-semibold text-neutral-900">{exp.title}</h3>
+									<p class="text-primary-600 font-medium">{exp.company}</p>
+								</div>
+								{exp.current && (
+									<span class="px-3 py-1 bg-success-100 text-success-700 rounded-full text-sm font-medium">
+										Current
+									</span>
+								)}
+							</div>
+							<p class="text-sm text-neutral-500 mb-4">
+								{formatDate(exp.startDate)} - {exp.current ? 'Present' : (exp.endDate ? formatDate(exp.endDate) : 'Present')}
+							</p>
+							<p class="text-neutral-700 leading-relaxed">{exp.description}</p>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	</div>
+</section>
