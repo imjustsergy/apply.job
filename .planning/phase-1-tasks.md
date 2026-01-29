@@ -25,12 +25,12 @@
 - [x] Commit: `feat: setup tailwind css configuration`
 
 ### 3. Setup Drizzle ORM + SQLite
-- [ ] Instalar `drizzle-orm`, `better-sqlite3`, `drizzle-kit`
-- [ ] Crear `src/db/schema.ts` con tabla users placeholder
-- [ ] Crear `src/db/client.ts` con DB connection
-- [ ] Crear `drizzle.config.ts`
-- [ ] Añadir script `db:push` en package.json
-- [ ] Commit: `feat: add drizzle orm with sqlite`
+- [x] Instalar `drizzle-orm`, `better-sqlite3`, `drizzle-kit`
+- [x] Crear `src/db/schema.ts` con tabla users placeholder
+- [x] Crear `src/db/client.ts` con DB connection
+- [x] Crear `drizzle.config.ts`
+- [x] Añadir script `db:push` en package.json
+- [x] Commit: `feat: add drizzle orm with sqlite`
 
 ### 4. Configurar Biome
 - [ ] Instalar `@biomejs/biome`
