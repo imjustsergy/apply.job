@@ -1,24 +1,44 @@
 import { providerFactory } from './factory/LLMProviderFactory';
 import { AnthropicProvider, MistralProvider } from './providers';
+import { getLLMConfig, validateLLMConfig } from '../config/llm.config';
 import type { User } from '../db/schema';
 import type { JobAnalysisResult } from './interfaces';
 
 // Register providers on module load
 providerFactory.registerProvider('anthropic', AnthropicProvider);
 providerFactory.registerProvider('mistral', MistralProvider);
-providerFactory.setDefaultProvider('anthropic');
+
+// Validate configuration
+try {
+	validateLLMConfig();
+	const config = getLLMConfig();
+	providerFactory.setDefaultProvider(config.defaultProvider);
+} catch (error) {
+	console.error('[LLM Config] Configuration error:', error);
+	// Fall back to anthropic if validation fails
+	providerFactory.setDefaultProvider('anthropic');
+}
 
 /**
  * Get the configured LLM provider instance
- * Uses environment variables for configuration
+ * Uses centralized configuration from src/config/llm.config.ts
  * 
  * @returns LLM provider instance
  * @private
  */
 function getProvider() {
-	return providerFactory.createProvider(undefined, {
-		apiKey: process.env.ANTHROPIC_API_KEY || '',
-	});
+	const config = getLLMConfig();
+	const providerName = config.defaultProvider;
+	const providerConfig = config.providers[providerName];
+
+	if (!providerConfig) {
+		throw new Error(
+			`Provider '${providerName}' not configured. ` +
+				`Please set ${providerName.toUpperCase()}_API_KEY in your .env file.`
+		);
+	}
+
+	return providerFactory.createProvider(providerName, providerConfig);
 }
 
 /**
