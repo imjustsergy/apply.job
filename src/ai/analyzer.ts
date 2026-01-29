@@ -1,10 +1,11 @@
 import { providerFactory } from './factory/LLMProviderFactory';
-import { AnthropicProvider } from './providers/AnthropicProvider';
+import { AnthropicProvider, MistralProvider } from './providers';
 import type { User } from '../db/schema';
 import type { JobAnalysisResult } from './interfaces';
 
-// Register Anthropic provider on module load
+// Register providers on module load
 providerFactory.registerProvider('anthropic', AnthropicProvider);
+providerFactory.registerProvider('mistral', MistralProvider);
 providerFactory.setDefaultProvider('anthropic');
 
 /**
