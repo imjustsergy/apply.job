@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+.astro/
+
+# Database
+*.db
+*.db-journal
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Generated assets
+public/generated/
+
+# OS
+.DS_Store
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Misc
+.cache/
