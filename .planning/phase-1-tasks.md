@@ -47,19 +47,19 @@
 - [x] Commit: `chore: setup typescript strict mode`
 
 ### 6. Gitignore + Env
-- [ ] Crear `.gitignore` completo
-- [ ] Crear `.env.example` con variables template
-- [ ] Verificar que sqlite.db no se sube a git
-- [ ] Verificar que node_modules está ignorado
+- [x] Crear `.gitignore` completo
+- [x] Crear `.env.example` con variables template
+- [x] Verificar que sqlite.db no se sube a git
+- [x] Verificar que node_modules está ignorado
 
 ### 7. README.md
-- [ ] Escribir descripción del proyecto
-- [ ] Documentar stack tecnológico
-- [ ] Añadir instrucciones de instalación
-- [ ] Documentar comandos disponibles
-- [ ] Añadir estructura de carpetas
-- [ ] Link a MASTER_PLAN.md
-- [ ] Commit: `docs: add setup instructions to readme`
+- [x] Escribir descripción del proyecto
+- [x] Documentar stack tecnológico
+- [x] Añadir instrucciones de instalación
+- [x] Documentar comandos disponibles
+- [x] Añadir estructura de carpetas
+- [x] Link a MASTER_PLAN.md
+- [x] Commit: `docs: add setup instructions to readme`
 
 ---
 
