@@ -18,6 +18,7 @@
     "test:ui": "vitest --ui"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
     "astro": "^4.16.18",
     "drizzle-orm": "^0.45.1",
     "react": "^19.2.4",
