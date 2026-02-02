@@ -467,6 +467,291 @@ Verificar que el subagente:
 
 ---
 
+## 🚀 Desarrollo Autónomo Completo (MVP Full-Stack)
+
+### **Concepto**
+
+Para proyectos completos (MVP, aplicaciones end-to-end), puedes delegar el **desarrollo completo** a un sub-agente configurado para trabajar de forma **totalmente autónoma**.
+
+**Ventajas:**
+- ✅ Cero interrupciones - El agente ejecuta todo sin pedir confirmación
+- ✅ Documentación perfecta - Sigue el WORKFLOW automáticamente
+- ✅ Notificaciones de progreso - Solo te avisa al completar fases
+- ✅ Revisión final - Tú solo configuras y testeas al final
+
+### **Cuándo Usar Este Flujo**
+
+✅ **Úsalo para:**
+- MVPs completos (frontend + backend + DB)
+- Proyectos con SPECS.md bien definidos
+- Cuando tengas 1-3h para que el agente trabaje sin interrupciones
+- Features complejas que requieren múltiples fases
+
+❌ **NO usar para:**
+- Tareas rápidas (<30 min)
+- Decisiones arquitectónicas críticas que requieren input humano
+- Proyectos sin specs claras
+
+### **Workflow de Lanzamiento**
+
+#### **1. Preparación (5 minutos)**
+
+Antes de lanzar el sub-agente:
+
+```markdown
+1. ✅ Crear SPECS.md con:
+   - Concepto y objetivo claro
+   - Funcionalidad principal
+   - Características clave
+   - Restricciones técnicas (si las hay)
+
+2. ✅ Copiar WORKFLOW.md a .planning/
+   cp .templates/WORKFLOW.md {proyecto}/.planning/
+
+3. ✅ Definir scope del MVP
+   - Qué SÍ debe incluir (core features)
+   - Qué NO debe incluir (futuras fases)
+```
+
+#### **2. Instrucciones para Sub-Agente Autónomo**
+
+Template completo para `sessions_spawn`:
+
+```
+Desarrolla el MVP de {PROYECTO} siguiendo ESTRICTAMENTE el workflow estándar.
+
+**CONTEXTO:**
+- Proyecto: /ruta/a/{proyecto}
+- SPECS: {proyecto}/SPECS.md (léelo primero)
+- WORKFLOW: {proyecto}/.planning/WORKFLOW.md (OBLIGATORIO seguirlo)
+
+**AUTONOMÍA TOTAL:**
+- NO pidas confirmaciones durante el desarrollo
+- Toma todas las decisiones técnicas necesarias (justifícalas en MASTER_PLAN)
+- Solo notifica al completar cada fase
+- Resuelve errores por tu cuenta (documenta soluciones)
+
+**WORKFLOW OBLIGATORIO (NO SALTAR PASOS):**
+
+ANTES DE ESCRIBIR CÓDIGO:
+1. Lee SPECS.md y WORKFLOW.md completamente
+2. Crea .planning/plans/01-mvp/MASTER_PLAN.md con:
+   - Todas las fases necesarias para MVP funcional
+   - Duración estimada por fase
+   - Entregables concretos
+   - Stack técnico elegido (justifica decisiones)
+   - Decisiones arquitectónicas clave
+3. Crea .planning/plans/01-mvp/PROGRESS.md
+
+PARA CADA FASE:
+1. PLANIFICAR (antes de tocar código):
+   - Crea phase-X.md
+   - Crea phase-X-tasks.md
+   - Actualiza PROGRESS.md (🟡 En progreso)
+
+2. EJECUTAR:
+   - Marca tareas [x] conforme avances
+   - Commits según plan (conventional commits)
+   - Resuelve errores sin pedir ayuda
+
+3. DOCUMENTAR (al terminar fase):
+   - Actualiza phase-X.md (status ✅, duración real)
+   - Actualiza PROGRESS.md (🟢 Completado)
+   - Notifícame: "✅ Fase X completada: [nombre] - [duración]"
+
+4. NO pases a siguiente fase sin completar actual
+
+**MVP DEBE INCLUIR:**
+[Listar requisitos mínimos específicos del proyecto]
+- Frontend funcional
+- Backend con lógica core
+- Base de datos configurada
+- README con instrucciones
+- Testing básico
+- .env.example con variables necesarias
+
+**STACK TÉCNICO:**
+[Sugerir stack o dejar que el agente elija]
+- Elige el más apropiado pero justifica en MASTER_PLAN
+- Prioriza simplicidad y rapidez de desarrollo
+- Documenta dependencias en package.json/requirements.txt
+
+**DELIVERABLE FINAL:**
+MVP funcional + documentación completa + estructura de planning siguiendo WORKFLOW.md
+
+**RESTRICCIONES:**
+- Directorio de trabajo: /ruta/a/{proyecto}/
+- NO crear código fuera del directorio del proyecto
+- Commits descriptivos (conventional commits)
+- Testing básico incluido
+- NO usar APIs de pago sin configuración previa
+
+Cuando completes todas las fases, crea COMPLETION_SUMMARY.md y notifícame con:
+- Resumen ejecutivo del MVP
+- Qué se construyó
+- Configuraciones pendientes (APIs, env vars)
+- Instrucciones para testing
+
+¿Alguna duda antes de empezar?
+```
+
+#### **3. Lanzar Sub-Agente**
+
+```bash
+sessions_spawn(
+  task="[Instrucciones completas de arriba]",
+  label="{proyecto}-mvp",
+  cleanup="keep",  # Mantener sesión para debugging
+  runTimeoutSeconds=7200  # 2 horas máximo
+)
+```
+
+#### **4. Durante el Desarrollo**
+
+**Tú no haces nada** 🦀
+
+El sub-agente:
+- Lee SPECS y WORKFLOW
+- Crea toda la estructura de planificación
+- Desarrolla fase por fase
+- Te notifica solo cuando completa fases importantes
+
+**Monitoreo opcional:**
+```bash
+# Ver progreso en tiempo real
+sessions_list(limit=5, messageLimit=3)
+
+# Ver histórico completo
+sessions_history(sessionKey="agent:main:subagent:{id}")
+```
+
+#### **5. Al Finalizar**
+
+El sub-agente entregará:
+
+1. **COMPLETION_SUMMARY.md** con:
+   - Resumen ejecutivo
+   - Estadísticas (fases, commits, archivos)
+   - Decisiones técnicas clave
+   - Configuraciones pendientes
+   - Instrucciones de testing
+
+2. **Código completo** en el directorio del proyecto
+
+3. **Documentación completa** en `.planning/`
+
+### **Tu Trabajo Post-Desarrollo (30-60 min)**
+
+Una vez el sub-agente termina:
+
+```markdown
+1. ✅ Revisar COMPLETION_SUMMARY.md
+2. ✅ Configurar variables de entorno (.env)
+3. ✅ Configurar APIs necesarias (keys, webhooks)
+4. ✅ Instalar dependencias (npm install / pip install)
+5. ✅ Ejecutar migraciones de DB si hay
+6. ✅ Testear funcionalidad core
+7. ✅ Reportar bugs encontrados (crear issues o fases adicionales)
+```
+
+### **Ejemplo Real: TransitGuide MVP**
+
+**Proyecto:** Aplicación web para información de transporte público
+
+**Preparación (5 min):**
+```markdown
+✅ SPECS.md creado con:
+   - Búsqueda de ciudades
+   - Integración LLM para ciudades no precargadas
+   - Sistema de email para notificaciones
+   - Ciudades de ejemplo precargadas
+
+✅ WORKFLOW.md copiado a .planning/
+
+✅ Scope definido:
+   - SÍ: Frontend + Backend + LLM + Email + 2-3 ciudades ejemplo
+   - NO: Panel admin, analytics, múltiples idiomas
+```
+
+**Lanzamiento:**
+```typescript
+sessions_spawn(
+  task="Desarrolla el MVP de TransitGuide...",
+  label="transitguide-mvp",
+  cleanup="keep",
+  runTimeoutSeconds=7200
+)
+```
+
+**Durante desarrollo (1.5h):**
+- Usuario hace otras cosas
+- Sub-agente notifica: "✅ Fase 1 completada: Setup - 20 min"
+- Sub-agente notifica: "✅ Fase 2 completada: Frontend - 35 min"
+- etc.
+
+**Al finalizar:**
+- COMPLETION_SUMMARY.md con todo lo necesario
+- MVP funcional listo para configurar y testear
+
+**Post-desarrollo (45 min):**
+- Configurar API keys (OpenRouter, SendGrid)
+- npm install && npm run dev
+- Testear búsqueda y email
+- Reportar mejoras si es necesario
+
+### **Mejores Prácticas para Autonomía**
+
+#### **DO's ✅**
+
+- ✅ SPECS.md muy claro - El agente necesita contexto completo
+- ✅ Definir stack sugerido - Evita decisiones muy abstractas
+- ✅ Timeout generoso - 2-3h para proyectos complejos
+- ✅ cleanup="keep" - Mantener sesión para debugging
+- ✅ Revisar MASTER_PLAN antes de continuar - Validar que entendió bien
+- ✅ Instrucciones explícitas sobre autonomía - "NO pidas confirmaciones"
+- ✅ Listar configuraciones necesarias - APIs, env vars, etc.
+
+#### **DON'Ts ❌**
+
+- ❌ SPECS vagos - "Haz una app de transporte" (muy abierto)
+- ❌ Timeout muy corto - El agente podría cortar a mitad de fase
+- ❌ Interrumpir durante ejecución - Déjalo trabajar
+- ❌ Olvidar .env.example - Documenta qué keys necesitas
+- ❌ Asumir que funciona sin testear - Siempre revisa el código
+- ❌ No revisar COMPLETION_SUMMARY - Tiene info crítica de config
+
+### **Checklist de Lanzamiento Rápido**
+
+Antes de lanzar sub-agente autónomo:
+
+```markdown
+- [ ] SPECS.md creado y completo
+- [ ] WORKFLOW.md copiado a .planning/
+- [ ] Scope MVP definido (qué SÍ y qué NO)
+- [ ] Stack técnico decidido o sugerido
+- [ ] Instrucciones explícitas de autonomía
+- [ ] Timeout configurado (≥2h para MVPs)
+- [ ] cleanup="keep" para debugging
+- [ ] Lista de configuraciones necesarias mencionada
+- [ ] Tiempo disponible para revisar al finalizar (30-60 min)
+```
+
+### **Troubleshooting**
+
+**Problema:** Sub-agente pide confirmaciones
+**Solución:** Añadir explícitamente "NO pidas confirmaciones - toma decisiones y justifícalas"
+
+**Problema:** Timeout antes de terminar
+**Solución:** Aumentar runTimeoutSeconds o dividir en múltiples planes
+
+**Problema:** Stack técnico muy complejo
+**Solución:** Sugerir stack específico en instrucciones
+
+**Problema:** No creó MASTER_PLAN
+**Solución:** Revisar que leyó WORKFLOW.md - relanzar con instrucciones más explícitas
+
+---
+
 ## 🔧 Adaptaciones para Equipos Humanos
 
 El mismo workflow aplica para equipos:

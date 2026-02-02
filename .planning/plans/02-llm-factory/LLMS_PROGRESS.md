@@ -9,12 +9,13 @@
 ## Progreso General
 
 ```
-[██████████] 100% - Proyecto completado ✅
+[████████░░] 83% - Core técnico completado, Fase 5 pendiente
 ```
 
-**Status Final:** ✅ Completado  
-**Fecha:** 2026-01-29 11:50 GMT+1  
-**Duración Total:** ~2 horas (estimado: 4-5 horas)
+**Status:** 🟡 Core Completado (Fase 5 diferida)  
+**Fecha Core:** 2026-01-29 11:50 GMT+1  
+**Duración Core:** ~2 horas (estimado: 4-5 horas)  
+**Pendiente:** Fase 5 - Dynamic Provider Selection (UI)
 
 ---
 
@@ -26,7 +27,7 @@
 | 2 | Refactor Anthropic Provider | 🟢 Completado | 2026-01-29 10:33 | 28 min | feature/anthropic-provider-adapter |
 | 3 | Mistral Provider | 🟢 Completado | 2026-01-29 11:15 | 35 min | feature/mistral-provider |
 | 4 | Generic Env Config | 🟢 Completado | 2026-01-29 11:38 | 18 min | feature/generic-env-config |
-| 5 | Dynamic Provider Selection | ⏭️ Skipped (UI phase) | - | - | - |
+| 5 | Dynamic Provider Selection | 📋 Diferida (Futuro) | - | - | feature/dynamic-provider-selection |
 | 6 | Testing & Documentación | 🟢 Completado | 2026-01-29 11:50 | 15 min | feature/llm-factory-architecture |
 
 **Leyenda:**
@@ -35,6 +36,7 @@
 - 🟢 Completado
 - ⏸️ Pausado
 - ❌ Bloqueado
+- 📋 Diferida (documentada, pendiente de implementación)
 
 ---
 
@@ -105,16 +107,23 @@ Ninguno.
 
 ## Próximos Pasos
 
+### Core Técnico (Completado)
 1. ✅ ~~Revisar y aprobar LLMS_MASTER_PLAN.md~~
-2. ✅ ~~Crear `phase-1.md` y `phase-1-tasks.md`~~
-3. ✅ ~~Ejecutar Fase 1: Diseño de Arquitectura~~
-4. ✅ ~~Crear `phase-2.md` y `phase-2-tasks.md`~~
-5. ✅ ~~Ejecutar Fase 2: Refactor Anthropic Provider~~
-6. ✅ ~~Crear `phase-3.md` y `phase-3-tasks.md`~~
-7. ✅ ~~Ejecutar Fase 3: Mistral Provider~~
-8. ⏭️ **NEXT:** Crear `phase-4.md` y `phase-4-tasks.md`
-9. ⏭️ **NEXT:** Ejecutar Fase 4: Generic Env Config
-10. ⏭️ Code review tras cada fase
+2. ✅ ~~Ejecutar Fases 1-4: Arquitectura + Providers + Config~~
+3. ✅ ~~Ejecutar Fase 6: Testing & Documentación~~
+4. ✅ ~~Documentar todas las fases (phase-X.md + phase-X-tasks.md)~~
+
+### Pendiente para Futuro
+5. 📋 **Fase 5: Dynamic Provider Selection** (UI)
+   - Settings page para selector de provider
+   - Persistencia en BD de preferencia de usuario
+   - Fallback automático entre providers
+   - Documentación completa ya creada en `phase-5.md`
+   
+### Post-Implementación Fase 5
+6. ⏭️ Deploy completo a producción
+7. ⏭️ Monitoreo de métricas por provider
+8. ⏭️ Agregar providers adicionales (OpenAI, Gemini)
 
 ---
 
